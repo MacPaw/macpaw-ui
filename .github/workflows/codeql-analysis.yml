@@ -2,32 +2,43 @@ name: "CodeQL Code Checks"
 
 on:
   push:
-    branches: [ "master" ]
-  pull_request:
-    branches: [ "master" ]
+    branches:
+      - master
+  schedule:
+    - cron: '37 5 * * 1'
+
+permissions:
+  contents: read
 
 jobs:
   analyze:
-    name: Analyze
-    runs-on: ubuntu-latest
+    name: Analyze (${{ matrix.language }})
+    runs-on:
+      group: github-hosted-static-ip
     permissions:
-      actions: read
       contents: read
+      actions: read
       security-events: write
-
     strategy:
       fail-fast: false
       matrix:
-        language: [ 'javascript' ]
-
+        language:
+          - actions
+          - javascript-typescript
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v3
+      - name: Start Wiz sensor
+        continue-on-error: true
+        uses: wiz-sec-public/wiz-sensor-github-action@2fd38e4d101f185b1deb0c313c0adb0a7efdfe62 # v0.9.6
+        with:
+          token: ${{ secrets.WIZ_SENSOR_TOKEN }}
 
-      - name: Initialize CodeQL
-        uses: github/codeql-action/init@v2
+      - uses: actions/checkout@v7
+
+      - uses: github/codeql-action/init@v4
         with:
           languages: ${{ matrix.language }}
+          build-mode: none
 
-      - name: Perform CodeQL Analysis
-        uses: github/codeql-action/analyze@v2
+      - uses: github/codeql-action/analyze@v4
+        with:
+          category: /language:${{ matrix.language }}
