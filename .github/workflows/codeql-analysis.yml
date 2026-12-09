@@ -2,32 +2,21 @@ name: "CodeQL Code Checks"
 
 on:
   push:
-    branches: [ "master" ]
+    branches:
+      - master
   pull_request:
-    branches: [ "master" ]
+    branches:
+      - master
+
+permissions:
+  contents: read
 
 jobs:
   analyze:
-    name: Analyze
-    runs-on: ubuntu-latest
+    uses: MacPaw/macpaw-ui/.github/workflows/codeql-scan.yml@master
     permissions:
-      actions: read
       contents: read
+      actions: read
       security-events: write
-
-    strategy:
-      fail-fast: false
-      matrix:
-        language: [ 'javascript' ]
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v3
-
-      - name: Initialize CodeQL
-        uses: github/codeql-action/init@v2
-        with:
-          languages: ${{ matrix.language }}
-
-      - name: Perform CodeQL Analysis
-        uses: github/codeql-action/analyze@v2
+    secrets:
+      wiz-sensor-token: ${{ secrets.WIZ_SENSOR_TOKEN }}

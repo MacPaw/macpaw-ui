@@ -1,0 +1,44 @@
+name: CodeQL scan
+
+on:
+  workflow_call:
+    secrets:
+      wiz-sensor-token:
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    name: Analyze (${{ matrix.language }})
+    if: github.event.pull_request.head.repo.fork != true && github.actor != 'dependabot[bot]'
+    runs-on:
+      group: github-hosted-static-ip
+    permissions:
+      contents: read
+      actions: read
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        language:
+          - actions
+          - javascript-typescript
+    steps:
+      - name: Start Wiz sensor
+        continue-on-error: true
+        uses: wiz-sec-public/wiz-sensor-github-action@2fd38e4d101f185b1deb0c313c0adb0a7efdfe62 # v0.9.6
+        with:
+          token: ${{ secrets.wiz-sensor-token }}
+
+      - uses: actions/checkout@v7
+
+      - uses: github/codeql-action/init@v4
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+
+      - uses: github/codeql-action/analyze@v4
+        with:
+          category: /language:${{ matrix.language }}
