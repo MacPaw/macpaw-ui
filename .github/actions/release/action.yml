@@ -48,7 +48,7 @@ runs:
 
     - name: Create Release
       id: changesets
-      uses: changesets/action@v1
+      uses: changesets/action@a45c4d594aa4e2c509dc14a9f2b3b67ba3780d0d # v1.9.0
       with:
         publish: ${{ inputs.package-manager == 'npm' && format('npm run {0}', inputs.release-command) || format('{0} {1}', inputs.package-manager, inputs.release-command) }}
         title: ${{ inputs.release-pr-title }}
