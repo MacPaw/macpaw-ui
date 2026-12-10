@@ -54,6 +54,7 @@ runs:
         title: ${{ inputs.release-pr-title }}
         commit: ${{ inputs.release-commit-message }}
         setupGitUser: false
+        commitMode: github-api
       env:
         GITHUB_TOKEN: ${{ inputs.github-token }}
 
