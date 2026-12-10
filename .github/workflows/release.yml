@@ -32,11 +32,11 @@ jobs:
         with:
           persist-credentials: false
 
+      # changeset tag creates annotated tags locally; the action pushes them and the version commit through the API.
       - name: Configure git user
-        uses: ./.github/actions/github-config
-        with:
-          gpg-key-base64: ${{ secrets.CI_GITHUB_GPG_KEY_BASE64 }}
-          gpg-key-signing: ${{ secrets.CI_GITHUB_GPG_KEY_SIGNING }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
       - name: Make a release if needed
         uses: ./.github/actions/release
