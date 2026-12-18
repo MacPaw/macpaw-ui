@@ -1,4 +1,4 @@
-FROM node:20
+FROM us-docker.pkg.dev/macpaw-devops/nix/base/node:26.15.1-r0
 
 WORKDIR /app
 
